@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { sitio, piezas, whatsappLink } from '../data/sitio.js';
+import { sitio, piezas, whatsappLink, ruta } from '../data/sitio.js';
 const destacadas = piezas.slice(0, 3);
 ---
 <Base descripcion="Cerámica hecha a mano en Buenos Aires: tazas, mates, platos y sahumadores. Clases y encargos para cafés y restaurantes.">
@@ -12,19 +12,19 @@ const destacadas = piezas.slice(0, 3);
         Tazas, mates, platos, sahumadores y otras piezas para usar todos los días. Cada una pasa por mis manos, del barro al horno.
       </p>
       <p class="hero-botones">
-        <a class="boton" href="/piezas/">Ver las piezas</a>
+        <a class="boton" href={ruta('/piezas/')}>Ver las piezas</a>
         <a class="boton boton-borde" href={whatsappLink()} target="_blank" rel="noopener">Escribime</a>
       </p>
     </div>
-    <img class="hero-foto" src="/fotos-temp/taza-pinos.jpg" alt="Una taza de arcilla roja con pinos grabados, sostenida en la mano" />
+    <img class="hero-foto" src={ruta('/fotos-temp/taza-pinos.jpg')} alt="Una taza de arcilla roja con pinos grabados, sostenida en la mano" />
   </section>
 
   <section class="contenedor destacadas">
     <h2>Algunas piezas</h2>
     <div class="grilla">
       {destacadas.map((p) => (
-        <a class="tarjeta" href={`/piezas/${p.slug}/`}>
-          <img src={p.foto} alt={p.nombre} loading="lazy" />
+        <a class="tarjeta" href={ruta(`/piezas/${p.slug}/`)}>
+          <img src={ruta(p.foto)} alt={p.nombre} loading="lazy" />
           <div class="tarjeta-info">
             <h3>{p.nombre}</h3>
             <p>{p.resumen}</p>
@@ -32,7 +32,7 @@ const destacadas = piezas.slice(0, 3);
         </a>
       ))}
     </div>
-    <p class="ver-todas"><a href="/piezas/">Ver todas las piezas →</a></p>
+    <p class="ver-todas"><a href={ruta('/piezas/')}>Ver todas las piezas →</a></p>
   </section>
 
   <section class="franja">

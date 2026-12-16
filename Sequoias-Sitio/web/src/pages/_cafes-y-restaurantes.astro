@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { whatsappLink } from '../data/sitio.js';
+import { whatsappLink, ruta } from '../data/sitio.js';
 
 // DATOS A CONFIRMAR CON VIR (no se muestran hasta tenerlos):
 // cantidad mínima, tiempos de entrega, si hace piezas a medida/con logo,
@@ -16,7 +16,7 @@ const mensaje = 'Hola Vir, tengo un café/restaurante y me gustaría pedirte un 
       Algunas de mis piezas se pueden repetir, así que podemos armar un juego para tu lugar.
     </p>
 
-    <img class="foto" src="/fotos-temp/taza-rayas.jpg" alt="Una taza de arcilla con rayas celestes recién esmaltada" />
+    <img class="foto" src={ruta('/fotos-temp/taza-rayas.jpg')} alt="Una taza de arcilla con rayas celestes recién esmaltada" />
 
     <h2>Cómo trabajamos</h2>
     <ol class="pasos">

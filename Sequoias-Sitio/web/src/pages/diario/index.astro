@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { ruta } from '../../data/sitio.js';
 import { entradas, fechaLinda } from '../../data/diario.js';
 ---
 <Base titulo="Diario de la cerámica" descripcion="El diario de la cerámica de Sequoias: lo que pasa entre el barro, el torno y el horno.">
@@ -10,8 +11,8 @@ import { entradas, fechaLinda } from '../../data/diario.js';
 
     <div class="lista">
       {entradas.map((e) => (
-        <a class="entrada" href={`/diario/${e.slug}/`}>
-          {e.foto && <img src={e.foto} alt="" loading="lazy" />}
+        <a class="entrada" href={ruta(`/diario/${e.slug}/`)}>
+          {e.foto && <img src={ruta(e.foto)} alt="" loading="lazy" />}
           <div class="entrada-texto">
             <p class="fecha">{fechaLinda(e.fecha)}{e.borrador && <span class="borrador">Borrador</span>}</p>
             <h2>{e.titulo}</h2>

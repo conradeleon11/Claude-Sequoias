@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { sitio, whatsappLink } from '../data/sitio.js';
+import { sitio, whatsappLink, ruta } from '../data/sitio.js';
 
 // Texto aprobado por Vir (2026-11-19), basado en su Instagram. Solo datos confirmados.
 // Opcional más adelante: su historia (cómo empezó, qué la inspira) con sus propias palabras.
@@ -26,7 +26,7 @@ import { sitio, whatsappLink } from '../data/sitio.js';
         <a class="boton boton-borde" href={sitio.instagram} target="_blank" rel="noopener">Instagram</a>
       </p>
     </div>
-    <img class="sobre-foto" src="/fotos-temp/cuenco.webp" alt="Un cuenco de cerámica con guardas grabadas, al sol, junto a hojas verdes" />
+    <img class="sobre-foto" src={ruta('/fotos-temp/cuenco.webp')} alt="Un cuenco de cerámica con guardas grabadas, al sol, junto a hojas verdes" />
   </div>
 </Base>
 

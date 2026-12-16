@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { piezas, whatsappLink } from '../../data/sitio.js';
+import { piezas, whatsappLink, ruta } from '../../data/sitio.js';
 
 export function getStaticPaths() {
   return piezas.map((pieza) => ({ params: { slug: pieza.slug }, props: { pieza } }));
@@ -11,9 +11,9 @@ const mensaje = `Hola Vir, me gustó "${pieza.nombre}" que vi en tu sitio. ¿Me 
 ---
 <Base titulo={pieza.nombre} descripcion={pieza.resumen}>
   <div class="contenedor pieza">
-    <img class="pieza-foto" src={pieza.foto} alt={pieza.nombre} />
+    <img class="pieza-foto" src={ruta(pieza.foto)} alt={pieza.nombre} />
     <div class="pieza-texto">
-      <p><a href="/piezas/">← Todas las piezas</a></p>
+      <p><a href={ruta('/piezas/')}>← Todas las piezas</a></p>
       {pieza.enStock && <span class="etiqueta">En stock</span>}
       {pieza.tipo === 'unica' && <span class="etiqueta etiqueta-b">Pieza única</span>}
       {pieza.tipo === 'repetible' && <span class="etiqueta etiqueta-b">Se puede repetir</span>}

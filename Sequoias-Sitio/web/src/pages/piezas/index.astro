@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { piezas } from '../../data/sitio.js';
+import { piezas, ruta } from '../../data/sitio.js';
 ---
 <Base titulo="Piezas de cerámica hechas a mano" descripcion="Tazas, mates, platos y sahumadores de cerámica hechos a mano en Buenos Aires. Consultá por WhatsApp.">
   <div class="contenedor">
@@ -8,8 +8,8 @@ import { piezas } from '../../data/sitio.js';
     <p class="intro">Hechas a mano, una por una. Si ves algo que te gusta, escribime y lo charlamos.</p>
     <div class="grilla">
       {piezas.map((p) => (
-        <a class="tarjeta" href={`/piezas/${p.slug}/`}>
-          <img src={p.foto} alt={p.nombre} loading="lazy" />
+        <a class="tarjeta" href={ruta(`/piezas/${p.slug}/`)}>
+          <img src={ruta(p.foto)} alt={p.nombre} loading="lazy" />
           <div class="tarjeta-info">
             {p.enStock && <span class="etiqueta">En stock</span>}
             <h3>{p.nombre}</h3>

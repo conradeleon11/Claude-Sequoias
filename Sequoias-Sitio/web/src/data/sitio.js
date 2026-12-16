@@ -62,3 +62,6 @@ export const piezas = [
     tipo: null,
   },
 ];
+
+// Prefija la ruta base del sitio (por ejemplo /Sequoias en GitHub Pages).
+export const ruta = (p) => import.meta.env.BASE_URL.replace(/\/$/, '') + p;

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { ruta } from '../../data/sitio.js';
 import { entradas, fechaLinda } from '../../data/diario.js';
 
 export function getStaticPaths() {
@@ -11,11 +12,11 @@ const { Content } = entrada;
 ---
 <Base titulo={entrada.titulo} descripcion={entrada.resumen}>
   <article class="contenedor articulo">
-    <p><a href="/diario/">← Diario de la cerámica</a></p>
+    <p><a href={ruta('/diario/')}>← Diario de la cerámica</a></p>
     <p class="fecha">{fechaLinda(entrada.fecha)}</p>
     <h1>{entrada.titulo}</h1>
     {entrada.borrador && <p class="aviso">Borrador: este texto es un ejemplo y se va a reemplazar.</p>}
-    {entrada.foto && <img class="foto" src={entrada.foto} alt="" />}
+    {entrada.foto && <img class="foto" src={ruta(entrada.foto)} alt="" />}
     <div class="texto"><Content /></div>
   </article>
 </Base>
