@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { piezas, whatsappLink } from '../../data/sitio.js';
+
+export function getStaticPaths() {
+  return piezas.map((pieza) => ({ params: { slug: pieza.slug }, props: { pieza } }));
+}
+
+const { pieza } = Astro.props;
+const mensaje = `Hola Vir, me gustó "${pieza.nombre}" que vi en tu sitio. ¿Me contás más?`;
+---
+<Base titulo={pieza.nombre} descripcion={pieza.resumen}>
+  <div class="contenedor pieza">
+    <img class="pieza-foto" src={pieza.foto} alt={pieza.nombre} />
+    <div class="pieza-texto">
+      <p><a href="/piezas/">← Todas las piezas</a></p>
+      {pieza.enStock && <span class="etiqueta">En stock</span>}
+      {pieza.tipo === 'unica' && <span class="etiqueta etiqueta-b">Pieza única</span>}
+      {pieza.tipo === 'repetible' && <span class="etiqueta etiqueta-b">Se puede repetir</span>}
+      <h1>{pieza.nombre}</h1>
+      <p>{pieza.descripcion}</p>
+      <p class="precio">Consultá el precio por WhatsApp.</p>
+      <a class="boton" href={whatsappLink(mensaje)} target="_blank" rel="noopener">Consultar por esta pieza</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .pieza { display: grid; grid-template-columns: 1fr; gap: 2rem; padding-top: 1rem; }
+  @media (min-width: 800px) { .pieza { grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: start; } }
+  .pieza-foto { width: 100%; border-radius: var(--radio); background: var(--crema-oscura); }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0.75rem 0; }
+  .precio { color: var(--musgo); font-weight: 700; }
+  .etiqueta {
+    display: inline-block; background: var(--salvia); color: var(--marron);
+    font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; margin-right: 0.4rem;
+  }
+  .etiqueta-b { background: var(--crema-oscura); }
+</style>

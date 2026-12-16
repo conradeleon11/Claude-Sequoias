@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { whatsappLink } from '../data/sitio.js';
+
+// DATOS A CONFIRMAR CON VIR (no se muestran hasta tenerlos):
+// cantidad mínima, tiempos de entrega, si hace piezas a medida/con logo,
+// aptitud para lavavajillas y uso gastronómico, ejemplos de locales con los que trabajó.
+const mensaje = 'Hola Vir, tengo un café/restaurante y me gustaría pedirte un presupuesto. ¿Podemos charlar?';
+---
+<Base titulo="Cerámica para cafés y restaurantes" descripcion="Cerámica hecha a mano para cafés y restaurantes de Buenos Aires: tazas, platos y otras piezas. Pedí tu presupuesto por WhatsApp.">
+  <div class="contenedor pagina">
+    <p class="sobretitulo">Para cafés y restaurantes</p>
+    <h1>Piezas hechas a mano para tu mesa.</h1>
+    <p class="bajada">
+      Si tenés un café o un restaurante y querés servir en piezas con carácter, charlemos.
+      Algunas de mis piezas se pueden repetir, así que podemos armar un juego para tu lugar.
+    </p>
+
+    <img class="foto" src="/fotos-temp/taza-rayas.jpg" alt="Una taza de arcilla con rayas celestes recién esmaltada" />
+
+    <h2>Cómo trabajamos</h2>
+    <ol class="pasos">
+      <li><strong>Me contás</strong> qué necesitás: qué piezas, cuántas y para cuándo.</li>
+      <li><strong>Charlamos</strong> las opciones y qué se puede repetir de lo que hago.</li>
+      <li><strong>Te paso un presupuesto</strong> y coordinamos tiempos de entrega.</li>
+    </ol>
+
+    <h2>Para que sea más fácil</h2>
+    <p>Cuando me escribas, contame si podés:</p>
+    <ul>
+      <li>qué tipo de piezas buscás (tazas, platos, otras);</li>
+      <li>cuántas necesitás aproximadamente;</li>
+      <li>para qué fecha las querrías.</li>
+    </ul>
+    <p>Cada pieza hecha a mano tiene pequeñas diferencias: eso es parte de su encanto.</p>
+
+    <p class="cta">
+      <a class="boton" href={whatsappLink(mensaje)} target="_blank" rel="noopener">Pedir presupuesto</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .pagina { max-width: 760px; padding-top: 1.5rem; }
+  .sobretitulo { color: var(--musgo); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; margin: 0 0 0.5rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 1rem; }
+  .bajada { font-size: 1.15rem; }
+  .foto {
+    width: 100%; max-height: 420px; object-fit: cover; object-position: center 35%;
+    border-radius: var(--radio); margin: 1.5rem 0; background: var(--crema-oscura);
+  }
+  h2 { font-size: 1.6rem; margin: 2rem 0 0.5rem; }
+  .pasos { padding-left: 1.25rem; }
+  .pasos li, ul li { margin-bottom: 0.5rem; }
+  .cta { margin-top: 2rem; }
+</style>

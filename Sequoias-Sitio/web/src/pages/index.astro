@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { sitio, piezas, whatsappLink } from '../data/sitio.js';
+const destacadas = piezas.slice(0, 3);
+---
+<Base descripcion="Cerámica hecha a mano en Buenos Aires: tazas, mates, platos y sahumadores. Clases y encargos para cafés y restaurantes.">
+  <section class="hero contenedor">
+    <div class="hero-texto">
+      <p class="sobretitulo">Cerámica hecha a mano · Buenos Aires</p>
+      <h1>Cerámica hecha a mano en Buenos Aires.</h1>
+      <p class="hero-bajada">
+        Tazas, mates, platos, sahumadores y otras piezas para usar todos los días. Cada una pasa por mis manos, del barro al horno.
+      </p>
+      <p class="hero-botones">
+        <a class="boton" href="/piezas/">Ver las piezas</a>
+        <a class="boton boton-borde" href={whatsappLink()} target="_blank" rel="noopener">Escribime</a>
+      </p>
+    </div>
+    <img class="hero-foto" src="/fotos-temp/taza-pinos.jpg" alt="Una taza de arcilla roja con pinos grabados, sostenida en la mano" />
+  </section>
+
+  <section class="contenedor destacadas">
+    <h2>Algunas piezas</h2>
+    <div class="grilla">
+      {destacadas.map((p) => (
+        <a class="tarjeta" href={`/piezas/${p.slug}/`}>
+          <img src={p.foto} alt={p.nombre} loading="lazy" />
+          <div class="tarjeta-info">
+            <h3>{p.nombre}</h3>
+            <p>{p.resumen}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="ver-todas"><a href="/piezas/">Ver todas las piezas →</a></p>
+  </section>
+
+  <section class="franja">
+    <div class="contenedor franja-contenido">
+      <h2>Hablemos</h2>
+      <p>
+        ¿Te gustó algo? ¿Querés un encargo o venir a las clases? Escribime por WhatsApp
+        o encontrame en Instagram {sitio.instagramUsuario}.
+      </p>
+      <a class="boton" href={whatsappLink()} target="_blank" rel="noopener">Escribime por WhatsApp</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid; grid-template-columns: 1fr; gap: 2rem;
+    align-items: center; padding-top: 1.5rem;
+  }
+  .sobretitulo { color: var(--musgo); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; margin: 0 0 0.5rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 0 0 1rem; }
+  .hero-bajada { font-size: 1.15rem; max-width: 34ch; }
+  .hero-botones { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .hero-foto {
+    width: 100%; max-height: 520px; object-fit: cover;
+    border-radius: var(--radio); background: var(--crema-oscura);
+  }
+  @media (min-width: 800px) {
+    .hero { grid-template-columns: 1.1fr 0.9fr; gap: 3rem; padding-top: 3rem; }
+  }
+
+  .destacadas { margin-top: 4rem; }
+  .destacadas h2, .franja h2 { font-size: 1.8rem; }
+  .grilla { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  @media (min-width: 640px) { .grilla { grid-template-columns: repeat(3, 1fr); } }
+  .tarjeta {
+    display: block; text-decoration: none; color: inherit;
+    background: #fff8ef; border-radius: var(--radio); overflow: hidden;
+    box-shadow: 0 2px 10px rgba(59, 42, 32, 0.08); transition: transform 0.2s;
+  }
+  .tarjeta:hover { transform: translateY(-3px); }
+  .tarjeta img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--crema-oscura); }
+  .tarjeta-info { padding: 0.9rem 1rem 1.1rem; }
+  .tarjeta-info h3 { margin: 0 0 0.25rem; font-size: 1.15rem; }
+  .tarjeta-info p { margin: 0; font-size: 0.95rem; }
+  .ver-todas { margin-top: 1.25rem; font-weight: 700; }
+
+  .franja { background: var(--crema-oscura); margin-top: 4rem; padding: 3rem 0; text-align: center; }
+  .franja-contenido p { max-width: 52ch; margin: 0.5rem auto 1.5rem; }
+</style>

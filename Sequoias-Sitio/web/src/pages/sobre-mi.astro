@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { sitio, whatsappLink } from '../data/sitio.js';
+
+// Texto aprobado por Vir (2026-11-19), basado en su Instagram. Solo datos confirmados.
+// Opcional más adelante: su historia (cómo empezó, qué la inspira) con sus propias palabras.
+---
+<Base titulo="Vir, artes visuales y cerámica" descripcion="Soy Vir. Trabajo con artes visuales y cerámica desde Buenos Aires. Hago piezas a mano y doy clases.">
+  <div class="contenedor sobre">
+    <div class="sobre-texto">
+      <p class="sobretitulo">Sobre mí</p>
+      <h1>Hola, soy Vir.</h1>
+      <p class="bajada">Trabajo con artes visuales y cerámica desde Buenos Aires.</p>
+
+      <p>
+        Hago tazas, mates, platos, sahumadores y otras piezas de uso cotidiano. Me gusta probar:
+        pastas de colores, bruñidos, esmaltes… y dejarme sorprender cuando el horno decide otra cosa.
+      </p>
+      <p>Además de vender mis piezas, doy clases.</p>
+      <p>
+        Si algo te llamó la atención o si querés ser parte de las clases, escribime por WhatsApp.
+      </p>
+
+      <p class="botones">
+        <a class="boton" href={whatsappLink()} target="_blank" rel="noopener">Escribime</a>
+        <a class="boton boton-borde" href={sitio.instagram} target="_blank" rel="noopener">Instagram</a>
+      </p>
+    </div>
+    <img class="sobre-foto" src="/fotos-temp/cuenco.webp" alt="Un cuenco de cerámica con guardas grabadas, al sol, junto a hojas verdes" />
+  </div>
+</Base>
+
+<style>
+  .sobre { display: grid; grid-template-columns: 1fr; gap: 2rem; padding-top: 1.5rem; align-items: center; }
+  @media (min-width: 800px) { .sobre { grid-template-columns: 1.1fr 0.9fr; gap: 3rem; } }
+  .sobretitulo { color: var(--musgo); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; margin: 0 0 0.5rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 0.5rem; }
+  .bajada { font-size: 1.15rem; }
+  .aviso { background: var(--crema-oscura); padding: 0.8rem 1rem; border-radius: var(--radio); font-size: 0.95rem; }
+  .botones { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .sobre-foto { width: 100%; border-radius: var(--radio); background: var(--crema-oscura); }
+</style>

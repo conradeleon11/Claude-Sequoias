@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { whatsappLink } from '../data/sitio.js';
+
+// Datos confirmados por Vir (2026-11-19): Chacarita o Palermo, 2 horas, grupos de hasta 5
+// o individual, principiantes sí, materiales y cocción incluidos, se llevan sus piezas,
+// precio por WhatsApp. Pendiente: cuándo están listas las piezas, y si el lugar es uno u otro según el día.
+const mensaje = 'Hola Vir, vi tu sitio y me interesa hacer una clase de cerámica. ¿Me contás cómo coordinamos?';
+---
+<Base titulo="Clases de cerámica en Buenos Aires" descripcion="Clases de cerámica en Chacarita o Palermo, individuales o en grupo de hasta 5. Martes y viernes, 2 horas, para principiantes. Consultá por WhatsApp.">
+  <div class="contenedor clases">
+    <p class="sobretitulo">Clases</p>
+    <h1>Venite a trabajar el barro.</h1>
+    <p class="bajada">
+      Doy clases de cerámica, <strong>individuales</strong> o en <strong>grupo</strong>.
+      Por ahora tengo lugar los <strong>martes</strong> y los <strong>viernes</strong>.
+    </p>
+
+    <div class="dias">
+      <div class="dia"><span>Martes</span></div>
+      <div class="dia"><span>Viernes</span></div>
+    </div>
+
+    <h2>Lo que tenés que saber</h2>
+    <ul class="datos">
+      <li><strong>Dónde:</strong> en Chacarita o en Palermo, vos elegís.</li>
+      <li><strong>Duración:</strong> 2 horas.</li>
+      <li><strong>Grupos:</strong> hasta 5 personas. También hay clases individuales.</li>
+      <li><strong>Para principiantes:</strong> sí, no hace falta experiencia.</li>
+      <li><strong>Incluye:</strong> materiales y cocción.</li>
+      <li><strong>Te llevás</strong> tus piezas.</li>
+      <li><strong>Precio:</strong> te lo paso por WhatsApp.</li>
+    </ul>
+
+    <h2>¿Cómo coordinamos?</h2>
+    <ol class="pasos">
+      <li><strong>Escribime</strong> por WhatsApp y contame si querés venir solo/a o en grupo.</li>
+      <li><strong>Armamos juntos</strong> el día y el horario que mejor te quede.</li>
+      <li><strong>Nos vemos</strong> y empezamos a darle forma al barro.</li>
+    </ol>
+
+    <p>Horarios y precios los charlamos por mensaje.</p>
+
+    <p class="cta">
+      <a class="boton" href={whatsappLink(mensaje)} target="_blank" rel="noopener">Consultar por clases</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .datos { padding-left: 1.2rem; line-height: 1.7; }
+  .clases { max-width: 760px; padding-top: 1.5rem; }
+  .sobretitulo { color: var(--musgo); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; margin: 0 0 0.5rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 1rem; }
+  .bajada { font-size: 1.15rem; }
+  .dias { display: flex; gap: 0.75rem; margin: 1.5rem 0 2rem; }
+  .dia {
+    background: var(--salvia); color: var(--marron); font-family: var(--titulos);
+    font-size: 1.3rem; padding: 1rem 1.75rem; border-radius: var(--radio);
+  }
+  h2 { font-size: 1.6rem; margin: 2rem 0 0.5rem; }
+  .pasos { padding-left: 1.25rem; }
+  .pasos li { margin-bottom: 0.6rem; }
+  .cta { margin-top: 2rem; }
+</style>

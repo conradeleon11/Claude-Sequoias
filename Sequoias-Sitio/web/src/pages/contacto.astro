@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { sitio, whatsappLink } from '../data/sitio.js';
+---
+<Base titulo="Contacto y consultas por WhatsApp" descripcion="Escribile a Vir por WhatsApp o Instagram para consultar por piezas, clases o pedidos para cafés y restaurantes en Buenos Aires.">
+  <div class="contenedor contacto">
+    <p class="sobretitulo">Contacto</p>
+    <h1>Escribime, charlamos.</h1>
+    <p class="bajada">
+      Para consultar por una pieza, una clase o un pedido para tu café o restaurante,
+      lo más rápido es por WhatsApp.
+    </p>
+
+    <div class="vias">
+      <a class="via via-principal" href={whatsappLink()} target="_blank" rel="noopener">
+        <h2>WhatsApp</h2>
+        <p>La forma más rápida de hablar conmigo.</p>
+        <span class="boton">Escribime</span>
+      </a>
+
+      <a class="via" href={sitio.instagram} target="_blank" rel="noopener">
+        <h2>Instagram</h2>
+        <p>{sitio.instagramUsuario}: mirá mi trabajo y lo que voy haciendo.</p>
+        <span class="boton boton-borde">Ir a Instagram</span>
+      </a>
+
+      {sitio.email ? (
+        <a class="via" href={`mailto:${sitio.email}`}>
+          <h2>Email</h2>
+          <p>{sitio.email}</p>
+          <span class="boton boton-borde">Escribir un email</span>
+        </a>
+      ) : (
+        <div class="via via-pendiente">
+          <h2>Email</h2>
+          <p>[Vir: agregar tu email de contacto acá]</p>
+        </div>
+      )}
+    </div>
+
+    <p class="zona">Estoy en Buenos Aires, Ciudad Autónoma.</p>
+  </div>
+</Base>
+
+<style>
+  .contacto { max-width: 760px; padding-top: 1.5rem; }
+  .sobretitulo { color: var(--musgo); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; margin: 0 0 0.5rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 1rem; }
+  .bajada { font-size: 1.15rem; }
+  .vias { display: grid; gap: 1rem; margin-top: 2rem; }
+  .via {
+    display: block; text-decoration: none; color: inherit;
+    background: #fff8ef; border-radius: var(--radio); padding: 1.25rem 1.5rem;
+    box-shadow: 0 2px 10px rgba(59, 42, 32, 0.08);
+  }
+  a.via { transition: transform 0.2s; }
+  a.via:hover { transform: translateY(-3px); }
+  .via h2 { margin: 0 0 0.25rem; font-size: 1.35rem; }
+  .via p { margin: 0 0 1rem; }
+  .via-pendiente { background: var(--crema-oscura); box-shadow: none; }
+  .via-pendiente p { margin: 0; font-size: 0.95rem; }
+  .zona { margin-top: 2rem; color: var(--musgo); font-weight: 700; }
+</style>
